@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студия Дизайна | Premium Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Профессиональные библиотеки анимаций -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Интерактивный Canvas Фон (Сетка молекул) -->
+    <canvas id="premium-canvas"></canvas>
+    
+    <!-- Анимированная сетка и шум -->
+    <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Мягкий свет за курсором (общий фон) -->
+    <div id="mouse-glow"></div>
+
+    <nav id="navbar">
+        <div class="logo">Design<span>Pro</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#portfolio">Работы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <div class="burger"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <div class="badge-wrapper gs-reveal"><span class="badge">Awwwards Nominee 2026</span></div>
+            <h1 class="gs-reveal">Визуальный <span>интеллект</span><br>нового поколения</h1>
+            <p class="gs-reveal">Синтез генеративных нейросетей и чистого коммерческого дизайна. Мы создаем конверсионную графику, которая выглядит как искусство.</p>
+            <div class="gs-reveal">
+                <a href="#contact" class="btn magnetic-btn"><span class="btn-text">Начать проект</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="gs-blur-reveal">Алгоритмы эстетики</h2>
+                    <p class="gs-blur-reveal">Мы не просто рисуем картинки. Мы проектируем визуальный опыт, используя законы композиции, физику света и последние AI-модели. Ваш продукт заслуживает премиальной огранки.</p>
+                    <ul class="features-list">
+                        <li class="gs-blur-reveal"><i class="fas fa-cube"></i> Объемный 3D-рендеринг</li>
+                        <li class="gs-blur-reveal"><i class="fas fa-dna"></i> Глубокая нейросетевая стилизация</li>
+                        <li class="gs-blur-reveal"><i class="fas fa-bolt"></i> Квантовая скорость выдачи</li>
+                    </ul>
+                </div>
+                <div class="about-image parallax-wrap gs-blur-reveal">
+                    <img src="team.jpg" alt="Команда" class="about-photo parallax-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title gs-blur-reveal">Архитектура услуг</h2>
+            <div class="cards-grid">
+                <div class="card premium-card gs-blur-reveal">
+                    <div class="card-border-gradient"></div>
+                    <div class="card-content">
+                        <i class="fas fa-shopping-bag card-icon"></i>
+                        <h3>Marketplace Matrix</h3>
+                        <p>Инфографика, которая пробивает баннерную слепоту на Wildberries и Ozon. Точный расчет контрастов и УТП.</p>
+                    </div>
+                </div>
+                <div class="card premium-card gs-blur-reveal">
+                    <div class="card-border-gradient"></div>
+                    <div class="card-content">
+                        <i class="fas fa-robot card-icon"></i>
+                        <h3>AI-Генерация</h3>
+                        <p>Синтез нереальных миров и фотореалистичных фонов. Ваша продукция в любой точке мультивселенной.</p>
+                    </div>
+                </div>
+                <div class="card premium-card gs-blur-reveal">
+                    <div class="card-border-gradient"></div>
+                    <div class="card-content">
+                        <i class="fas fa-layer-group card-icon"></i>
+                        <h3>Rich-контент</h3>
+                        <p>Бесшовные лендинги внутри маркетплейсов. Погружение пользователя в философию вашего бренда.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title gs-blur-reveal">Нейро-витрина</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item premium-card gs-blur-reveal" data-portfolio="sport" style="background-image: url('https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&q=80&w=600');">
+                    <div class="card-border-gradient"></div><div class="portfolio-overlay"></div>
+                    <span>Спортивное питание</span>
+                </div>
+                <div class="portfolio-item premium-card gs-blur-reveal" data-portfolio="clothes" style="background-image: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=600');">
+                    <div class="card-border-gradient"></div><div class="portfolio-overlay"></div>
+                    <span>Одежда</span>
+                </div>
+                <div class="portfolio-item premium-card gs-blur-reveal" data-portfolio="electronics" style="background-image: url('https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&q=80&w=600');">
+                    <div class="card-border-gradient"></div><div class="portfolio-overlay"></div>
+                    <span>Электроника</span>
+                </div>
+                <div class="portfolio-item premium-card gs-blur-reveal" data-portfolio="cosmetics" style="background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&q=80&w=600');">
+                    <div class="card-border-gradient"></div><div class="portfolio-overlay"></div>
+                    <span>Косметика</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper premium-card gs-blur-reveal">
+                <div class="card-border-gradient"></div>
+                <div class="card-content">
+                    <h2 class="section-title" style="margin-bottom: 20px;">Инициация связи</h2>
+                    <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">Запустите протокол создания идеального дизайна.</p>
+                    <form class="contact-form" id="my-form" action="https://formspree.io/f/mjgleyeg" method="POST">
+                        <div class="input-group">
+                            <input type="text" name="Имя" placeholder="Идентификатор (Имя)" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" name="Email" placeholder="Канал связи (Email)" required>
+                        </div>
+                        <div class="input-group">
+                            <textarea name="Сообщение" placeholder="Параметры задачи..." rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn magnetic-btn" style="width: 100%;"><span class="btn-text">Активировать проект</span></button>
+                        <p id="my-form-status" style="display: none; margin-top: 20px; text-align: center; font-weight: 500;"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Design<span>Pro</span></div>
+            <p>&copy; 2026 DesignPro. Все системы функционируют нормально.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно (GSAP) -->
+    <div id="portfolio-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modal-title" class="modal-title">Примеры работ</h3>
+            <!-- Поле для описания категории -->
+            <p id="modal-description" class="modal-description"></p>
+            <div id="modal-gallery" class="modal-gallery"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

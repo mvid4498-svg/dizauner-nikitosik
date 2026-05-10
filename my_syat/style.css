@@ -1,0 +1,218 @@
+/* --- ULTRA PREMIUM BIOTECH / GLASSMORPHISM THEME --- */
+:root {
+    --primary: #6366F1;
+    --secondary: #A855F7;
+    --tertiary: #14B8A6;
+    --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    
+    --bg-color: #030303; 
+    --surface-color: rgba(10, 10, 10, 0.4); 
+    --surface-border: rgba(255, 255, 255, 0.08);
+    
+    --text-main: #FFFFFF;
+    --text-muted: #888888;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html { background-color: var(--bg-color); }
+body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; position: relative; }
+
+/* --- CINEMATIC BACKGROUNDS --- */
+canvas#premium-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -3; pointer-events: none; }
+.noise-overlay {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+.grid-overlay {
+    position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(circle at center, black, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+#mouse-glow {
+    position: fixed; width: 50vw; height: 50vw; border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(0,0,0,0) 60%);
+    pointer-events: none; z-index: -1; transform: translate(-50%, -50%);
+    mix-blend-mode: screen; will-change: transform;
+}
+
+/* --- ТИПОГРАФИКА И БАЗА --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section-title { text-align: center; font-size: 3rem; font-weight: 800; margin-bottom: 4rem; letter-spacing: -0.04em; }
+
+nav {
+    position: fixed; width: 100%; top: 0; left: 0; padding: 25px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000; transition: all 0.5s ease; border-bottom: 1px solid transparent;
+}
+nav.scrolled { padding: 15px 5%; background: rgba(3, 3, 3, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--surface-border); }
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px;}
+.logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-links { display: flex; list-style: none; gap: 40px; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--text-main); }
+.burger { display: none; }
+
+/* --- HERO SECTION --- */
+/* --- HERO SECTION --- */
+.hero { 
+    min-height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    padding-top: 80px;
+    
+    /* Твоя фоновая картинка с бинарным кодом */
+    background-image: 
+        /* Градиент для затемнения (чтобы текст читался) и плавного растворения внизу */
+        linear-gradient(to bottom, rgba(3, 3, 3, 0.5) 0%, rgba(3, 3, 3, 0.7) 70%, var(--bg-color) 100%),
+        url('hero-bg.jpg'); /* Название твоей сохраненной картинки */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    position: relative;
+    z-index: 1;
+}
+.badge-wrapper { margin-bottom: 30px; display: inline-block; }
+.badge {
+    padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+    background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3); color: var(--primary);
+}
+.hero h1 { font-size: 5.5rem; font-weight: 800; line-height: 1.05; margin-bottom: 30px; letter-spacing: -0.05em; }
+.hero h1 span { background: linear-gradient(135deg, #FFFFFF, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px auto; line-height: 1.6; }
+
+/* --- MAGNETIC BUTTONS (Вспышка при нажатии) --- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 18px 45px; background: rgba(255,255,255,0.03); border: 1px solid var(--surface-border);
+    color: white; text-decoration: none; border-radius: 50px; font-weight: 500; font-size: 1rem;
+    position: relative; overflow: hidden; cursor: pointer; will-change: transform;
+    transition: box-shadow 0.3s ease;
+}
+.btn::before {
+    content: ''; position: absolute; inset: 0; background: var(--gradient);
+    opacity: 0; transition: opacity 0.5s ease; z-index: 0;
+}
+.btn:hover::before { opacity: 1; }
+.btn-text { position: relative; z-index: 1; pointer-events: none; }
+
+.btn:active {
+    box-shadow: 0 0 40px var(--primary), inset 0 0 20px rgba(255,255,255,0.5) !important;
+    border-color: #fff !important;
+    transition: all 0.05s ease !important;
+}
+.btn:active::before { opacity: 0.8; }
+
+/* --- PREMIUM CARDS (С глобальным умным фонариком) --- */
+.premium-card {
+    position: relative; background: var(--surface-color); border-radius: 24px;
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    overflow: hidden; will-change: transform;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+    transition: box-shadow 0.3s ease;
+}
+
+.card-border-gradient {
+    position: absolute; inset: -50%; z-index: 0;
+    background: conic-gradient(from 0deg, transparent 70%, var(--primary) 85%, var(--secondary) 100%);
+    animation: rotateBorder 4s linear infinite; opacity: 0; transition: opacity 0.5s ease;
+}
+.premium-card:hover .card-border-gradient { opacity: 1; }
+@keyframes rotateBorder { 100% { transform: rotate(360deg); } }
+
+.premium-card::after {
+    content: ''; position: absolute; inset: 1px; background: rgba(10, 10, 10, 0.9);
+    border-radius: 23px; z-index: 1; pointer-events: none;
+}
+
+/* Глобальный фонарик, реагирующий на курсор везде */
+.premium-card::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(168, 85, 247, 0.15), transparent 40%);
+    pointer-events: none; z-index: 2;
+}
+
+.card-content { position: relative; z-index: 3; padding: 40px; pointer-events: none;} 
+
+.premium-card:active {
+    box-shadow: 0 0 60px rgba(168, 85, 247, 0.7) !important;
+    transition: all 0.05s ease !important;
+}
+.premium-card:active::before {
+    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(168, 85, 247, 0.6), transparent 60%);
+}
+
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.card-icon { font-size: 2.5rem; color: var(--primary); margin-bottom: 25px; }
+.card h3 { font-size: 1.5rem; margin-bottom: 15px; font-weight: 600; letter-spacing: -0.02em;}
+.card p { color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.portfolio-item {
+    height: 400px; display: flex; align-items: flex-end; padding: 30px; cursor: pointer;
+    background-size: cover; background-position: center;
+}
+.portfolio-overlay { position: absolute; inset: 1px; border-radius: 23px; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); z-index: 2; pointer-events: none;}
+.portfolio-item span { position: relative; z-index: 3; font-size: 1.4rem; font-weight: 600; pointer-events: none;}
+
+/* --- ABOUT & PARALLAX --- */
+section { padding: 150px 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-text h2 { font-size: 3.5rem; margin-bottom: 30px; letter-spacing: -0.04em; line-height: 1.1;}
+.about-text p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; line-height: 1.6;}
+.features-list { list-style: none; }
+.features-list li { margin-bottom: 20px; font-size: 1.1rem; display: flex; align-items: center; gap: 15px; color: #ddd;}
+.features-list i { color: var(--tertiary); font-size: 1.2rem; }
+
+.parallax-wrap { overflow: hidden; border-radius: 30px; height: 600px; border: 1px solid var(--surface-border); }
+.about-photo { 
+    width: 100%; height: 120%; object-fit: cover; 
+    filter: grayscale(100%) contrast(1.1); 
+    transform: scale(1.1); 
+    transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+/* Картинка становится цветной при наведении */
+.parallax-wrap:hover .about-photo { filter: grayscale(0%) contrast(1); }
+
+/* --- FORM --- */
+.contact-wrapper { max-width: 700px; margin: 0 auto; }
+.input-group { margin-bottom: 20px; position: relative; z-index: 4; pointer-events: auto;}
+.input-group input, .input-group textarea {
+    width: 100%; padding: 20px; background: rgba(0,0,0,0.5); border: 1px solid var(--surface-border);
+    border-radius: 16px; color: white; font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s;
+}
+.input-group input:focus, .input-group textarea:focus {
+    outline: none; border-color: var(--primary); background: rgba(0,0,0,0.8);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+footer { text-align: center; padding: 50px 0; border-top: 1px solid var(--surface-border); margin-top: 50px; }
+.footer-logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 10px; }
+.footer-logo span { color: var(--primary); }
+
+/* --- МОДАЛЬНОЕ ОКНО (GSAP) --- */
+.modal { display: none; position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; padding: 20px; }
+.modal-content { background: var(--bg-color); width: 100%; max-width: 1200px; max-height: 90vh; border-radius: 24px; padding: 50px; border: 1px solid var(--surface-border); overflow-y: auto; position: relative; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); }
+
+.close-modal { position: absolute; top: 25px; right: 35px; font-size: 40px; cursor: pointer; color: var(--text-muted); transition: color 0.3s, transform 0.3s; z-index: 10; line-height: 1; }
+.close-modal:hover { color: white; transform: rotate(90deg); }
+
+.modal-title { margin-bottom: 15px; text-align: center; font-size: 2rem;}
+.modal-description { text-align: center; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 40px; max-width: 800px; margin-inline: auto; line-height: 1.6; }
+
+.modal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: start; }
+.modal-gallery img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.4); transition: filter 0.3s ease, transform 0.3s ease; }
+.modal-gallery img:hover { filter: brightness(1.1) contrast(1.1); transform: translateY(-5px); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+@media(max-width: 992px) { .about-grid { grid-template-columns: 1fr; } .parallax-wrap { height: 400px; } .hero h1 { font-size: 4rem; } }
+@media(max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 3rem; } .section-title { font-size: 2.2rem; } .modal-content { padding: 30px 20px; } .modal-description { font-size: 0.95rem; } }
